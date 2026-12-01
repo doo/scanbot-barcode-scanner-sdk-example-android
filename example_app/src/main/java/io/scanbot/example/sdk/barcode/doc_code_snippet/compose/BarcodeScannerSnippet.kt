@@ -52,9 +52,9 @@ fun BarcodeScannerSnippet() {
         barcodeScanningEnabled = scanningEnabled.value,
         // Enable or disable torch here:
         torchEnabled = torchEnabled.value,
-        // Set zoom level. Range from 1.0 to 5.0:
+        // Set zoom level. 1.0 is no zoom, and the camera limits larger values to its maximum:
         zoomLevel = zoom.floatValue,
-        // Permission view that will be shown if camera permission is not granted
+        // AR overlay that is drawn on the barcodes in the camera preview
         arPolygonView = { dataFlow->
             CustomBarcodesArView(dataFlow,{
                 //handle click on barcode in AR

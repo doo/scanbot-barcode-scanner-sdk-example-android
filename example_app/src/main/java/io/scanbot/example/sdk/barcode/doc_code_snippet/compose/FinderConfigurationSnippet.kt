@@ -44,9 +44,9 @@ fun FinderConfigurationSnippet() {
         // Radius for rounded corners of the viewfinder window:
         cornerRadius = 8.dp,
         // Limit the maximum width of the viewfinder window in the preview. This parameter works with aspect ratio to define the final size of the viewfinder.
-        //preferredMaxWidth = 300.dp,
+        //maxWidth = 300.dp,
         // Limit the maximum height of the viewfinder window in the preview. This parameter works with aspect ratio to define the final size of the viewfinder.
-        //preferredMaxHeight = 52.dp,
+        //maxHeight = 52.dp,
         // Composable area that is inserted inside the viewfinder window:
         finderContent = {
             // Box with border stroke color as an example of custom viewfinder content
