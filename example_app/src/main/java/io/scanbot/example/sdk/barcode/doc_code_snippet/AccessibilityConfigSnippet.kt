@@ -16,7 +16,7 @@ import io.scanbot.sdk.ui_v2.barcode.configuration.BarcodeScannerScreenConfigurat
 
 fun accessibilityConfigSnippet() {
     BarcodeScannerScreenConfiguration().apply {
-        this.actionBar.zoomButton.title.visible = true
+        this.actionBar.flipCameraButton.title.visible = true
         this.actionBar.torchButton.title.visible = true
         this.actionBar.zoomButton.title.visible = true
     }
