@@ -2,54 +2,28 @@ package io.scanbot.example.sdk.barcode.doc_code_snippet.compose
 
 import android.util.Log
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import io.scanbot.common.onSuccess
 import io.scanbot.sdk.ui_v2.barcode.BarcodeScannerCustomUI
 
 
 // @Tag("Buttons over the camera preview")
 @Composable
 fun ButtonsOverPreview() {
-    var torchEnabled by remember { mutableStateOf(false) }
-    var scanningEnabled by remember { mutableStateOf(true) }
-    // A Box draws its children in order: the buttons come after the scanner, so they're on top.
+    // A Box draws its children in order: the button comes after the scanner, so it's on top.
     Box(Modifier.fillMaxSize()) {
-        BarcodeScannerCustomUI(
-            modifier = Modifier.fillMaxSize(),
-            torchEnabled = torchEnabled,
-            barcodeScanningEnabled = scanningEnabled,
-            onBarcodeScanningResult = { result ->
-                result.onSuccess { data -> data.barcodes.forEach { Log.d("BarcodeScanner", "Scanned: ${it.text}") } }
-            },
-        )
+        BarcodeScannerCustomUI(modifier = Modifier.fillMaxSize())
         Button(
             onClick = { Log.d("BarcodeScanner", "Close tapped") },
-            modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(16.dp),
+            modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding(),
         ) { Text("Close") }
-        Row(
-            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(24.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Button(onClick = { torchEnabled = !torchEnabled }) { Text(if (torchEnabled) "Flash off" else "Flash on") }
-            Button(onClick = { scanningEnabled = !scanningEnabled }) { Text(if (scanningEnabled) "Pause" else "Resume") }
-        }
     }
 }
 // @EndTag("Buttons over the camera preview")

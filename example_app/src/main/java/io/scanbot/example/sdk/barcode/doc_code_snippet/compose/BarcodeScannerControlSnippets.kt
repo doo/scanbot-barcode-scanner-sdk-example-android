@@ -1,30 +1,22 @@
 package io.scanbot.example.sdk.barcode.doc_code_snippet.compose
 
 import android.Manifest
-import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 import io.scanbot.common.onSuccess
 import io.scanbot.sdk.ui_v2.barcode.BarcodeScannerCustomUI
 import io.scanbot.sdk.ui_v2.common.CameraModule
@@ -43,21 +35,12 @@ fun PauseAfterScan() {
             // The preview keeps running. Only the recognition stops.
             barcodeScanningEnabled = scannedText == null,
             onBarcodeScanningResult = { result ->
-                result.onSuccess { data ->
-                    data.barcodes.firstOrNull()?.let {
-                        Log.d("BarcodeScanner", "Scanned: ${it.text}")
-                        scannedText = it.text
-                    }
-                }
+                result.onSuccess { data -> scannedText = data.barcodes.firstOrNull()?.text }
             },
         )
         scannedText?.let { text ->
-            Column(
-                Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color.White).navigationBarsPadding().padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
+            Column(Modifier.align(Alignment.BottomCenter)) {
                 Text("Scanned: $text")
-                // Recognition resumes when the user confirms.
                 Button(onClick = { scannedText = null }) { Text("Scan next") }
             }
         }
@@ -77,9 +60,9 @@ fun TorchAndZoom() {
             // 1.0 is no zoom. The camera limits larger values to its maximum.
             zoomLevel = zoomLevel,
         )
-        Row(Modifier.align(Alignment.BottomCenter).padding(bottom = 64.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { torchEnabled = !torchEnabled }) { Text(if (torchEnabled) "Flash off" else "Flash on") }
-            Button(onClick = { zoomLevel = if (zoomLevel < 2f) 2f else 1f }) { Text("Zoom ${if (zoomLevel < 2f) 2 else 1}x") }
+        Row(Modifier.align(Alignment.BottomCenter)) {
+            Button(onClick = { torchEnabled = !torchEnabled }) { Text("Flash") }
+            Button(onClick = { zoomLevel = if (zoomLevel < 2f) 2f else 1f }) { Text("Zoom") }
         }
     }
 }
@@ -102,26 +85,19 @@ fun CameraAndPreviewMode() {
 
 // @Tag("Camera permission view with a button")
 @Composable
-fun OwnPermissionView() {
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        // The scanner shows the camera as soon as the permission is granted.
-        Log.d("BarcodeScanner", "Camera permission granted: $granted")
-    }
-    Column(
-        Modifier.fillMaxSize().background(Color(0xFF263238)).padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-    ) {
-        Text("The camera is needed to scan barcodes.", color = Color.White)
-        Button(onClick = { launcher.launch(Manifest.permission.CAMERA) }) { Text("Allow camera") }
-    }
-}
-
-@Composable
 fun ScannerWithOwnPermissionView() {
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        // The scanner shows the camera as soon as the permission is granted.
+    }
     BarcodeScannerCustomUI(
         modifier = Modifier.fillMaxSize(),
         // Shown instead of the camera while the permission is missing.
-        permissionView = { OwnPermissionView() },
+        permissionView = {
+            Column {
+                Text("The camera is needed to scan barcodes.")
+                Button(onClick = { launcher.launch(Manifest.permission.CAMERA) }) { Text("Allow camera") }
+            }
+        },
     )
 }
 // @EndTag("Camera permission view with a button")
@@ -138,12 +114,11 @@ fun ScannerWithScanbotPermissionView() {
                 // Without these texts, the view shows placeholder keys.
                 permissionConfig = CameraPermissionScreen().apply {
                     enableCameraTitle.text = "Camera permission denied!"
-                    enableCameraExplanation.text = "Please allow the usage of the camera to start the scanning process."
+                    enableCameraExplanation.text = "Allow the camera to start scanning."
                     enableCameraButton.text = "Grant permission"
                     closeButton.text = "Close"
                 },
-                // Runs when the user taps the close button.
-                onClose = { Log.d("BarcodeScanner", "Permission view closed") },
+                onClose = { /* Runs when the user taps the close button. */ },
             )
         },
     )
