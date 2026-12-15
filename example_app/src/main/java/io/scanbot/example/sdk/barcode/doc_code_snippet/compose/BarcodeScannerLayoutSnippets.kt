@@ -14,10 +14,10 @@ import androidx.compose.ui.graphics.Color
 import io.scanbot.sdk.ui_v2.barcode.BarcodeScannerCustomUI
 
 
-// @Tag("Buttons over the camera preview")
+// @Tag("Buttons over the camera view")
 @Composable
-fun ButtonsOverPreview() {
-    // A Box draws its children in order: the button comes after the scanner, so it's on top.
+fun ButtonsOverCameraView() {
+    // A Box draws its children in order: the button comes after the composable, so it's on top.
     Box(Modifier.fillMaxSize()) {
         BarcodeScannerCustomUI(modifier = Modifier.fillMaxSize())
         Button(
@@ -26,27 +26,27 @@ fun ButtonsOverPreview() {
         ) { Text("Close") }
     }
 }
-// @EndTag("Buttons over the camera preview")
+// @EndTag("Buttons over the camera view")
 
-// @Tag("Background behind the camera preview")
+// @Tag("Background before the camera starts")
 @Composable
-fun BackgroundBehindPreview() {
+fun BackgroundBeforeCameraStarts() {
     Box(Modifier.fillMaxSize().background(Color.Black)) {
-        // The scanner is transparent until the camera delivers its first image, so this background shows.
+        // The composable is transparent until the camera delivers its first image, so this background shows.
         BarcodeScannerCustomUI(modifier = Modifier.fillMaxSize())
     }
 }
-// @EndTag("Background behind the camera preview")
+// @EndTag("Background before the camera starts")
 
-// @Tag("AR Overlay inside the scanner")
+// @Tag("AR Overlay in the camera view")
 @Composable
 fun ScannerWithArOverlay() {
     BarcodeScannerCustomUI(
         modifier = Modifier.fillMaxSize(),
-        // No viewfinder: the scanner reads the whole camera image, so the overlay marks every barcode in view.
+        // No viewfinder: the composable reads the whole camera image, so the overlay marks every barcode in view.
         finderConfiguration = null,
-        // The scanner passes its scan results to the overlay.
+        // The composable passes its scan results to the overlay.
         arPolygonView = { barcodesFlow -> BarcodeArOverlaySnippet(barcodesFlow) },
     )
 }
-// @EndTag("AR Overlay inside the scanner")
+// @EndTag("AR Overlay in the camera view")

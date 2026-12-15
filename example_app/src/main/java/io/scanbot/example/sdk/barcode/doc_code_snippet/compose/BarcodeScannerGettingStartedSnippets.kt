@@ -12,6 +12,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.ui.unit.dp
 import io.scanbot.common.onSuccess
 import io.scanbot.sdk.ui_v2.barcode.BarcodeScannerCustomUI
@@ -25,7 +27,7 @@ fun MinimalBarcodeScanner() {
         modifier = Modifier.fillMaxSize(),
         onBarcodeScanningResult = { result ->
             result.onSuccess { data ->
-                // The callback runs for every analyzed frame, also when the list is empty.
+                // The callback runs for every analyzed camera image, also when the list is empty.
                 data.barcodes.forEach { Log.d("BarcodeScanner", "Scanned: ${it.format} ${it.text}") }
             }
         },
@@ -33,19 +35,20 @@ fun MinimalBarcodeScanner() {
 }
 // @EndTag("Minimal barcode scanner")
 
-// @Tag("Scanner inside a layout")
+// @Tag("Camera view inside a layout")
 @Composable
-fun ScannerInLayout() {
+fun CameraViewInLayout() {
     var lastBarcode by remember { mutableStateOf("Nothing scanned yet") }
-    Column(Modifier.fillMaxSize()) {
-        // The camera preview fills exactly the space the modifier gives it.
+    // systemBarsPadding() keeps the layout out of the status bar and the navigation bar.
+    Column(Modifier.fillMaxSize().systemBarsPadding()) {
+        // The camera view fills exactly the space that the modifier gives it.
         BarcodeScannerCustomUI(
             modifier = Modifier.fillMaxWidth().height(260.dp),
             onBarcodeScanningResult = { result ->
                 result.onSuccess { data -> data.barcodes.firstOrNull()?.let { lastBarcode = it.text } }
             },
         )
-        Text(lastBarcode)
+        Text(lastBarcode, Modifier.padding(16.dp))
     }
 }
-// @EndTag("Scanner inside a layout")
+// @EndTag("Camera view inside a layout")

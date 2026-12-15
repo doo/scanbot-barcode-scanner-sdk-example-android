@@ -3,6 +3,7 @@ package io.scanbot.example.sdk.barcode.doc_code_snippet.compose
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.background
 import io.scanbot.common.onSuccess
 import io.scanbot.sdk.ui_v2.barcode.BarcodeScannerCustomUI
 import io.scanbot.sdk.ui_v2.common.CameraModule
@@ -25,30 +32,36 @@ import io.scanbot.sdk.ui_v2.common.CameraPermissionScreen
 import io.scanbot.sdk.ui_v2.common.components.ScanbotCameraPermissionView
 
 
-// @Tag("Pause recognition after a scan")
+// @Tag("Pause scanning after a scan")
 @Composable
 fun PauseAfterScan() {
     var scannedText by remember { mutableStateOf<String?>(null) }
     Box(Modifier.fillMaxSize()) {
         BarcodeScannerCustomUI(
             modifier = Modifier.fillMaxSize(),
-            // The preview keeps running. Only the recognition stops.
+            // The camera view keeps running. Only scanning stops.
             barcodeScanningEnabled = scannedText == null,
             onBarcodeScanningResult = { result ->
-                result.onSuccess { data -> scannedText = data.barcodes.firstOrNull()?.text }
+                // Empty results don't clear the text.
+                result.onSuccess { data -> data.barcodes.firstOrNull()?.let { scannedText = it.text } }
             },
         )
         scannedText?.let { text ->
-            Column(Modifier.align(Alignment.BottomCenter)) {
+            // A result panel at the bottom, above the navigation bar.
+            Column(
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                    .background(Color.White).navigationBarsPadding().padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
                 Text("Scanned: $text")
                 Button(onClick = { scannedText = null }) { Text("Scan next") }
             }
         }
     }
 }
-// @EndTag("Pause recognition after a scan")
+// @EndTag("Pause scanning after a scan")
 
-// @Tag("Torch and zoom from state")
+// @Tag("Flashlight and zoom buttons")
 @Composable
 fun TorchAndZoom() {
     var torchEnabled by remember { mutableStateOf(false) }
@@ -60,38 +73,41 @@ fun TorchAndZoom() {
             // 1.0 is no zoom. The camera limits larger values to its maximum.
             zoomLevel = zoomLevel,
         )
-        Row(Modifier.align(Alignment.BottomCenter)) {
+        Row(
+            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             Button(onClick = { torchEnabled = !torchEnabled }) { Text("Flash") }
             Button(onClick = { zoomLevel = if (zoomLevel < 2f) 2f else 1f }) { Text("Zoom") }
         }
     }
 }
-// @EndTag("Torch and zoom from state")
+// @EndTag("Flashlight and zoom buttons")
 
-// @Tag("Camera and preview mode")
+// @Tag("Camera, preview mode, and focus")
 @Composable
-fun CameraAndPreviewMode() {
+fun CameraPreviewModeAndFocus() {
     BarcodeScannerCustomUI(
         modifier = Modifier.fillMaxSize(),
         // BACK (default), FRONT, or BACK_WIDEST.
         cameraModule = CameraModule.BACK,
-        // FILL_IN (default) crops the camera image to fill the composable. FIT_IN shows the whole image.
+        // FILL_IN (default) crops the camera image to fill the camera view. FIT_IN displays the whole camera image.
         cameraPreviewMode = CameraPreviewMode.FIT_IN,
-        // Lets the user tap the preview to focus.
+        // Lets the user tap the camera view to focus.
         touchToFocusEnabled = true,
     )
 }
-// @EndTag("Camera and preview mode")
+// @EndTag("Camera, preview mode, and focus")
 
 // @Tag("Camera permission view with a button")
 @Composable
 fun ScannerWithOwnPermissionView() {
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        // The scanner shows the camera as soon as the permission is granted.
+        // The composable displays the camera image as soon as the permission is granted.
     }
     BarcodeScannerCustomUI(
         modifier = Modifier.fillMaxSize(),
-        // Shown instead of the camera while the permission is missing.
+        // Displayed instead of the camera image while the permission is missing.
         permissionView = {
             Column {
                 Text("The camera is needed to scan barcodes.")
@@ -111,7 +127,7 @@ fun ScannerWithScanbotPermissionView() {
             ScanbotCameraPermissionView(
                 // Without a size, the view is only as tall as its content.
                 modifier = Modifier.fillMaxSize(),
-                // Without these texts, the view shows placeholder keys.
+                // Without these texts, the view displays the names of its text keys.
                 permissionConfig = CameraPermissionScreen().apply {
                     enableCameraTitle.text = "Camera permission denied!"
                     enableCameraExplanation.text = "Allow the camera to start scanning."
