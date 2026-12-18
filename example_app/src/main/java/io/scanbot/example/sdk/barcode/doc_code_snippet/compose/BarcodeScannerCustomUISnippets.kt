@@ -147,7 +147,7 @@ fun ArOverlayInCameraViewSnippet() {
         // Remove the viewfinder, so that the AR Overlay marks every barcode in the camera image:
         finderConfiguration = null,
         // Add the AR Overlay here:
-        arPolygonView = { barcodesFlow -> BarcodeArOverlaySnippet(barcodesFlow) },
+        arPolygonView = { BarcodeArOverlaySnippet() },
     )
 }
 // @EndTag("AR Overlay in the camera view")
