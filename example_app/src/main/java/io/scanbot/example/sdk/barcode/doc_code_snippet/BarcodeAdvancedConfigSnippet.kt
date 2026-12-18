@@ -5,14 +5,7 @@ package io.scanbot.example.sdk.barcode.doc_code_snippet
     This code is not intended for any use outside of the support of documentation by Scanbot SDK GmbH employees.
 */
 
-// NOTE for maintainers: whenever changing this code,
-// ensure that links using it are still pointing to valid lines!
-// Pay attention to imports adding/removal/sorting!
-// Page URLs using this code:
-// TODO: add URLs here
-
 import android.content.Context
-import android.graphics.Bitmap
 import io.scanbot.sdk.barcode.AustraliaPostCustomerFormat
 import io.scanbot.sdk.barcode.BarcodeDocumentFormat
 import io.scanbot.sdk.barcode.BarcodeFormat
@@ -23,12 +16,10 @@ import io.scanbot.sdk.barcode.BarcodeFormatCommonConfiguration
 import io.scanbot.sdk.barcode.BarcodeFormatConfigurationBase
 import io.scanbot.sdk.barcode.BarcodeFormatMsiPlesseyConfiguration
 import io.scanbot.sdk.barcode.BarcodeFormats
-import io.scanbot.sdk.barcode.BarcodeScannerConfiguration
 import io.scanbot.sdk.barcode.BarcodeScannerEngineMode
 import io.scanbot.sdk.barcode.Gs1Handling
 import io.scanbot.sdk.barcode.MsiPlesseyChecksumAlgorithm
 import io.scanbot.sdk.barcode_scanner.ScanbotBarcodeScannerSDK
-import java.util.EnumSet
 
 fun barcodeScannerWithAdvancedConfigSnippet(context: Context) {
     // @Tag("Advanced configuring Barcode Scanner")
