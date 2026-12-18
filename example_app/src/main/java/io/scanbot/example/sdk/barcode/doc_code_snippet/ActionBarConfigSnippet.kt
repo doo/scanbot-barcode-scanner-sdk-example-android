@@ -5,12 +5,6 @@ package io.scanbot.example.sdk.barcode.doc_code_snippet
     This code is not intended for any use outside of the support of documentation by Scanbot SDK GmbH employees.
 */
 
-// NOTE for maintainers: whenever changing this code,
-// ensure that links using it are still pointing to valid lines!
-// Pay attention to imports adding/removal/sorting!
-// Page URLs using this code:
-// TODO: add URLs here
-
 // @Tag("Configuring RTU UI v2 action bar snippet")
 import io.scanbot.sdk.ui_v2.barcode.configuration.BarcodeScannerScreenConfiguration
 import io.scanbot.sdk.ui_v2.common.ScanbotColor
@@ -21,16 +15,16 @@ fun actionBarConfigSnippet() {
         // Configure parameters (use explicit `this.` receiver for better code completion):
 
         // Configure the action bar.
-        // Hide/unhide the flash button.
-        this.actionBar.flashButton.visible = true
+        // Hide/unhide the torch button.
+        this.actionBar.torchButton.visible = true
 
-        // Configure the inactive state of the flash button.
-        this.actionBar.flashButton.backgroundColor = ScanbotColor("#7A000000")
-        this.actionBar.flashButton.foregroundColor = ScanbotColor("#FFFFFF")
+        // Configure the inactive state of the torch button.
+        this.actionBar.torchButton.backgroundColor = ScanbotColor("#7A000000")
+        this.actionBar.torchButton.foregroundColor = ScanbotColor("#FFFFFF")
 
-        // Configure the active state of the flash button.
-        this.actionBar.flashButton.activeBackgroundColor = ScanbotColor("#FFCE5C")
-        this.actionBar.flashButton.activeForegroundColor = ScanbotColor("#000000")
+        // Configure the active state of the torch button.
+        this.actionBar.torchButton.activeBackgroundColor = ScanbotColor("#FFCE5C")
+        this.actionBar.torchButton.activeForegroundColor = ScanbotColor("#000000")
 
         // Hide/unhide the zoom button.
         this.actionBar.zoomButton.visible = true

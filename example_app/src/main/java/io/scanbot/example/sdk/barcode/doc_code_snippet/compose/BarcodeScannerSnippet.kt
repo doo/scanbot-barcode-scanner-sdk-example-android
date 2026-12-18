@@ -55,8 +55,8 @@ fun BarcodeScannerSnippet() {
         // Set zoom level. 1.0 is no zoom, and the camera limits larger values to its maximum:
         zoomLevel = zoom.floatValue,
         // AR overlay that is drawn on the barcodes in the camera preview
-        arPolygonView = { dataFlow->
-            CustomBarcodesArView(dataFlow,{
+        arPolygonView = {
+            CustomBarcodesArView({
                 //handle click on barcode in AR
             })
         },

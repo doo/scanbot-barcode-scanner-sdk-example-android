@@ -5,12 +5,6 @@ package io.scanbot.example.sdk.barcode.doc_code_snippet
     This code is not intended for any use outside of the support of documentation by Scanbot SDK GmbH employees.
 */
 
-// NOTE for maintainers: whenever changing this code,
-// ensure that links using it are still pointing to valid lines!
-// Pay attention to imports adding/removal/sorting!
-// Page URLs using this code:
-// TODO: add URLs here
-
 // @Tag("Configuring RTU UI v2 top bar snippet")
 import io.scanbot.sdk.ui_v2.barcode.configuration.BarcodeScannerScreenConfiguration
 import io.scanbot.sdk.ui_v2.common.ScanbotColor
@@ -25,9 +19,9 @@ fun topBarConfigSnippet() {
         // Configure the top bar.
 
         // Set the top bar mode.
-        this.topBar.mode = TopBarMode.GRADIENT
+        this.topBar.mode = TopBarMode.SOLID
 
-        // Set the background color which will be used as a gradient.
+        // Set the background color. Use a fully opaque color.
         this.topBar.backgroundColor = ScanbotColor("#C8193C")
 
         // Configure the status bar look. If visible - select DARK or LIGHT according to your app's theme color.

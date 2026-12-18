@@ -5,12 +5,6 @@ package io.scanbot.example.sdk.barcode.doc_code_snippet
     This code is not intended for any use outside of the support of documentation by Scanbot SDK GmbH employees.
 */
 
-// NOTE for maintainers: whenever changing this code,
-// ensure that links using it are still pointing to valid lines!
-// Pay attention to imports adding/removal/sorting!
-// Page URLs using this code:
-// TODO: add URLs here
-
 import android.os.Bundle
 import io.scanbot.example.sdk.barcode.R
 import androidx.appcompat.widget.AppCompatButton
@@ -35,7 +29,7 @@ class QuickStartSnippetActivity : AppCompatActivity() {
         // Initialize the SDK here:
         ScanbotBarcodeScannerSDKInitializer()
             // optional: uncomment the next line if you have a license key
-            // .license(this.application, LICENSE_KEY)
+            // .license(LICENSE_KEY)
             .initialize(this.application)
         // @EndTag("Init Scanbot Barcode Scanner SDK")
 
