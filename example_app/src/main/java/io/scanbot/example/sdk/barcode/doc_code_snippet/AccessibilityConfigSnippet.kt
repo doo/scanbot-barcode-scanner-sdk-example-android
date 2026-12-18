@@ -5,6 +5,9 @@ package io.scanbot.example.sdk.barcode.doc_code_snippet
     This code is not intended for any use outside of the support of documentation by Scanbot SDK GmbH employees.
 */
 
+import io.scanbot.sdk.ui_v2.barcode.configuration.MultipleScanningMode
+import io.scanbot.sdk.ui_v2.common.PolygonOutlineMode
+
 // @Tag("Configuring RTU UI v2 accessibility snippet")
 import io.scanbot.sdk.ui_v2.barcode.configuration.BarcodeScannerScreenConfiguration
 
@@ -16,3 +19,14 @@ fun accessibilityConfigSnippet() {
     }
 }
 // @EndTag("Configuring RTU UI v2 accessibility snippet")
+
+fun accessibilityArOverlayOutlineSnippet() {
+    // @Tag("Configuring RTU UI v2 AR overlay outline mode")
+    BarcodeScannerScreenConfiguration().apply {
+        this.useCase = MultipleScanningMode().apply {
+            this.arOverlay.visible = true
+            this.arOverlay.polygon.outlineMode = PolygonOutlineMode.STROKE
+        }
+    }
+    // @EndTag("Configuring RTU UI v2 AR overlay outline mode")
+}
