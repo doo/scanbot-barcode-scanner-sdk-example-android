@@ -7,9 +7,9 @@ package io.scanbot.example.sdk.barcode.doc_code_snippet
 
 import io.scanbot.sdk.ui_v2.barcode.configuration.MultipleScanningMode
 import io.scanbot.sdk.ui_v2.common.PolygonOutlineMode
+import io.scanbot.sdk.ui_v2.barcode.configuration.BarcodeScannerScreenConfiguration
 
 // @Tag("Configuring RTU UI v2 accessibility snippet")
-import io.scanbot.sdk.ui_v2.barcode.configuration.BarcodeScannerScreenConfiguration
 
 fun accessibilityConfigSnippet() {
     BarcodeScannerScreenConfiguration().apply {
