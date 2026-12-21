@@ -15,12 +15,6 @@ import io.scanbot.sdk.util.log.*
     This code is not intended for any use outside of the support of documentation by Scanbot SDK GmbH employees.
 */
 
-// NOTE for maintainers: whenever changing this code,
-// ensure that links using it are still pointing to valid lines!
-// Pay attention to imports adding/removal/sorting!
-// Page URLs using this code:
-// TODO: add URLs here
-
 fun checkLicenseStatusSnippet(activity: AppCompatActivity) {
     // @Tag("Check License Status")
     // Check the license status:
@@ -39,7 +33,7 @@ fun checkLicenseStatusSnippet(activity: AppCompatActivity) {
 fun handleLicenseStatusSnippet(application: Application) {
     // @Tag("Handle License Status")
     val licenseInfo = ScanbotBarcodeScannerSDKInitializer()
-            .license(application, "YOUR_SCANBOT_SDK_LICENSE_KEY")
+            .license("YOUR_SCANBOT_SDK_LICENSE_KEY")
             .licenseErrorHandler { status, feature, message ->
                 LoggerProvider.logger.d(
                     "ScanbotSDK",

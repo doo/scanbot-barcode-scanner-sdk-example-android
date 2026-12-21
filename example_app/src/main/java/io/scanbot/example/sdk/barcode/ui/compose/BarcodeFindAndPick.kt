@@ -29,6 +29,7 @@ import androidx.navigation.NavHostController
 import io.scanbot.common.onFailure
 import io.scanbot.common.onSuccess
 import io.scanbot.example.sdk.barcode.ui.compose.theme.sbBrandColor
+import io.scanbot.sdk.barcode.BarcodeScannerConfiguration
 import io.scanbot.sdk.barcode.textWithExtension
 import io.scanbot.sdk.ui_v2.barcode.BarcodeScannerCustomUI
 import io.scanbot.sdk.ui_v2.barcode.components.ar_tracking.ScanbotBarcodesArOverlay
@@ -86,6 +87,8 @@ fun BarcodeFindAndPick(navController: NavHostController) {
                     barcodeScanningEnabled = barcodeScanningEnabled.value,
                     torchEnabled = torchEnabled.value,
                     zoomLevel = zoom.floatValue,
+                    // Enable low latency tracking to make the AR overlay follow barcodes faster
+                    barcodeScannerConfiguration = BarcodeScannerConfiguration(lowLatencyTracking = true),
                     permissionView = {
                         // View that will be shown while camera permission is not granted
                         Box(modifier = Modifier.fillMaxSize()) {
@@ -96,10 +99,9 @@ fun BarcodeFindAndPick(navController: NavHostController) {
                             )
                         }
                     },
-                    arPolygonView = { barcodesFlow ->
+                    arPolygonView = {
                         // Configure AR overlay polygon appearance inside CustomBarcodesArView if needed
                         ScanbotBarcodesArOverlay(
-                            barcodesFlow,
                             getData = { barcodeItem -> barcodeItem.textWithExtension },
                             getPolygonStyle = { defaultStyle, barcodeItem ->
                                 // Customize polygon style here.
@@ -116,7 +118,7 @@ fun BarcodeFindAndPick(navController: NavHostController) {
                                     strokeHighlightedColor = Color.Green,
                                     fillColor = Color.Red.copy(alpha = 0.3f),
                                     fillHighlightedColor = Color.Green.copy(alpha = 0.3f),
-                                    shouldDrawShadows = false
+                                    shouldDrawShadows = false,
                                 )
                             },
                             shouldHighlight = { barcodeItem ->

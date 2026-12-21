@@ -5,12 +5,6 @@ package io.scanbot.example.sdk.barcode.doc_code_snippet
     This code is not intended for any use outside of the support of documentation by Scanbot SDK GmbH employees.
 */
 
-// NOTE for maintainers: whenever changing this code,
-// ensure that links using it are still pointing to valid lines!
-// Pay attention to imports adding/removal/sorting!
-// Page URLs using this code:
-// TODO: add URLs here
-
 import android.content.Context
 import android.graphics.Bitmap
 import android.widget.Toast
@@ -52,5 +46,3 @@ fun handleResultSnippet(context: Context, result: BarcodeScannerResult) {
     Toast.makeText(context, barcodesTextResult.toString(), Toast.LENGTH_LONG).show()
     // @EndTag("Handling the Result")
 }
-
-

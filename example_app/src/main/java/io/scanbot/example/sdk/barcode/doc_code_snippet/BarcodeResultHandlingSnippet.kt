@@ -5,12 +5,6 @@ package io.scanbot.example.sdk.barcode.doc_code_snippet
     This code is not intended for any use outside of the support of documentation by Scanbot SDK GmbH employees.
 */
 
-// NOTE for maintainers: whenever changing this code,
-// ensure that links using it are still pointing to valid lines!
-// Pay attention to imports adding/removal/sorting!
-// Page URLs using this code:
-// TODO: add URLs here
-
 import android.content.Context
 import android.graphics.Bitmap
 import io.scanbot.sdk.barcode.entity.AAMVA
@@ -25,6 +19,7 @@ import io.scanbot.sdk.barcode.entity.SwissQR
 import io.scanbot.sdk.barcode.entity.VCard
 import io.scanbot.sdk.barcode_scanner.ScanbotBarcodeScannerSDK
 import io.scanbot.sdk.image.ImageRef
+import io.scanbot.sdk.ui_v2.barcode.configuration.BarcodeScannerUiResult
 
 fun handlingResult(imageRef: ImageRef, context: Context) {
     // @Tag("Handling the Result")
@@ -41,6 +36,27 @@ fun handlingResult(imageRef: ImageRef, context: Context) {
         val barcodeImage = barcodeItem.sourceImage
     }
     // @EndTag("Handling the Result")
+}
+
+fun handlingRtuUiResult(result: BarcodeScannerUiResult) {
+    // @Tag("Handling the RTU UI result")
+    // `result` is the BarcodeScannerUiResult delivered to the RTU UI result callback
+    result.items.forEach { item ->
+        // Each item contains the scanned barcode and how many times it was scanned
+        val barcodeItem = item.barcode
+        val count = item.count
+        // Handle the detected barcode(s) from result
+        val barcodeText = barcodeItem.text
+        val barcodeFormat = barcodeItem.format
+        // The barcodeItem contains the scanned barcode data as ByteArray
+        val barcodeRawData = barcodeItem.rawBytes
+        // This is the image of the barcode that was scanned in the form of a ImageRef.(SDK's Internal representation of the image)
+        // Call sourceImage?.toBitmap() to get the image as a Bitmap
+        val barcodeImage = barcodeItem.sourceImage
+        // The document extracted from the barcode, if any (e.g., AAMVA, SEPA, vCard)
+        val extractedDocument = barcodeItem.extractedDocument
+    }
+    // @EndTag("Handling the RTU UI result")
 }
 
 fun handlingParsedDocumentsResult(imageRef: ImageRef,  context: Context) {
