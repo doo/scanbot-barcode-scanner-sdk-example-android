@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.scanbot.common.*
 import io.scanbot.example.sdk.barcode.ui.compose.CustomBarcodesArView
+import io.scanbot.sdk.barcode.BarcodeScannerConfiguration
 import io.scanbot.sdk.barcode.textWithExtension
 import io.scanbot.sdk.geometry.AspectRatio
 import io.scanbot.sdk.ui_v2.barcode.BarcodeScannerCustomUI
@@ -54,6 +55,8 @@ fun BarcodeScannerSnippet() {
         torchEnabled = torchEnabled.value,
         // Set zoom level. 1.0 is no zoom, and the camera limits larger values to its maximum:
         zoomLevel = zoom.floatValue,
+        // Enable low latency tracking to make the AR overlay follow barcodes faster
+        barcodeScannerConfiguration = BarcodeScannerConfiguration(lowLatencyTracking = true),
         // AR overlay that is drawn on the barcodes in the camera preview
         arPolygonView = {
             CustomBarcodesArView({

@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.scanbot.common.onSuccess
+import io.scanbot.sdk.barcode.BarcodeScannerConfiguration
 import io.scanbot.sdk.ui_v2.barcode.BarcodeScannerCustomUI
 import io.scanbot.sdk.ui_v2.common.CameraModule
 import io.scanbot.sdk.ui_v2.common.CameraPermissionScreen
@@ -146,6 +147,8 @@ fun ArOverlayInCameraViewSnippet() {
         modifier = Modifier.fillMaxSize(),
         // Remove the viewfinder, so that the AR Overlay marks every barcode in the camera image:
         finderConfiguration = null,
+        // Enable low latency tracking to make the AR overlay follow barcodes faster
+        barcodeScannerConfiguration = BarcodeScannerConfiguration(lowLatencyTracking = true),
         // Add the AR Overlay here:
         arPolygonView = { BarcodeArOverlaySnippet() },
     )

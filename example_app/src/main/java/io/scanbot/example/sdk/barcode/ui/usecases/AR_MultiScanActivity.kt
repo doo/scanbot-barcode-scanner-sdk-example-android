@@ -43,6 +43,9 @@ class AR_MultiScanActivity : AppCompatActivity() {
             barcodeScanner.copyCurrentConfiguration().apply {
                 // Specify the barcode format you want to scan
                 // setBarcodeFormats(listOf(BarcodeFormat.QR_CODE))
+
+                // Enable low latency tracking to make the AR overlay follow barcodes faster
+                lowLatencyTracking = true
             }
         )
 

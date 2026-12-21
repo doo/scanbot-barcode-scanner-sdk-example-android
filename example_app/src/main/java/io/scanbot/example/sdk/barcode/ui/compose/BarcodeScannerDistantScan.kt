@@ -34,6 +34,7 @@ import androidx.navigation.NavOptions
 import io.scanbot.common.*
 import io.scanbot.example.sdk.barcode.ui.compose.theme.sbBrandColor
 import io.scanbot.example.sdk.barcode.ui.compose.components.CorneredFinder
+import io.scanbot.sdk.barcode.BarcodeScannerConfiguration
 import io.scanbot.sdk.geometry.*
 import io.scanbot.sdk.ui_v2.barcode.*
 import io.scanbot.sdk.ui_v2.common.components.*
@@ -133,6 +134,8 @@ fun BarcodeScannerDistantScan(navController: NavHostController) {
                     barcodeScanningEnabled = barcodeScanningEnabled.value,
                     torchEnabled = torchEnabled.value,
                     zoomLevel = zoom.floatValue,
+                    // Enable low latency tracking to make the AR overlay follow barcodes faster
+                    barcodeScannerConfiguration = BarcodeScannerConfiguration(lowLatencyTracking = true),
                     permissionView = {
                         // View that will be shown while camera permission is not granted
                         Box(modifier = Modifier.fillMaxSize()) {
