@@ -94,7 +94,9 @@ fun BarcodeScannerMultiScan(navController: NavHostController) {
                     torchEnabled = torchEnabled.value,
                     zoomLevel = zoom.floatValue,
                     finderConfiguration = null,
-                    barcodeScannerConfiguration = BarcodeScannerConfiguration(returnBarcodeImage = true),
+                    barcodeScannerConfiguration = BarcodeScannerConfiguration(returnBarcodeImage = true,
+                        //enable low latency AR overlay
+                        lowLatencyTracking = true),
                     arPolygonView = {
                         CustomBarcodesArView({ barcode ->
                             if (scannedBarcodes.none { it.textWithExtension == barcode.textWithExtension }) {
