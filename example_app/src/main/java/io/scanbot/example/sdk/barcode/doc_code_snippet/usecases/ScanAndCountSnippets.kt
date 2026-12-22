@@ -7,44 +7,44 @@ import io.scanbot.sdk.barcode.ui.BarcodeScanAndCountView
 import io.scanbot.sdk.barcode.ui.IBarcodeScanCountViewCallback
 import io.scanbot.sdk.barcode_scanner.ScanbotBarcodeScannerSDK
 
-fun scanAndCountClassicUiSnippet(barcodeCounterView: BarcodeScanAndCountView, context: Context) {
+fun scanAndCountClassicUiSnippet(barcodeScanAndCountView: BarcodeScanAndCountView, context: Context) {
     // @Tag("Scan And Count Classic UI")
-    barcodeCounterView.initCamera()
+    barcodeScanAndCountView.initCamera()
     val scanbotSDK = ScanbotBarcodeScannerSDK(context)
-    val barcodeDetector = scanbotSDK.createBarcodeScanner().getOrThrow()
+    val barcodeScanner = scanbotSDK.createBarcodeScanner().getOrThrow()
 
-    barcodeCounterView.initScanningBehavior(
-        barcodeDetector,
+    barcodeScanAndCountView.initScanningBehavior(
+        barcodeScanner,
         callback = object : IBarcodeScanCountViewCallback {
             override fun onScanAndCountStarted() {
-                //here you can start to show some progress animation
+                // Show a progress indicator here.
             }
 
             override fun onLicenseError() {
-                //stop progress animation
+                // Hide the progress indicator and handle the invalid license here.
             }
 
             override fun onScanAndCountFinished(barcodes: List<BarcodeItem>) {
-                //stop progress animation
-                // `barcodes` - list of barcodes of last scan
+                // Hide the progress indicator here.
+                // `barcodes` contains the barcodes of this scan.
             }
 
             override fun onCameraOpen() {
-                //camera is initialized and preview is shown
+                // The camera image is visible now.
             }
         }
     )
     // @EndTag("Scan And Count Classic UI")
 }
 
-fun getCountedBarcodesSnippet(barcodeCounterView: BarcodeScanAndCountView) {
+fun getCountedBarcodesSnippet(barcodeScanAndCountView: BarcodeScanAndCountView) {
     // @Tag("Get all scanned barcodes and their count")
-    val scannedBarcodes = barcodeCounterView.countedBarcodes
+    val scannedBarcodes = barcodeScanAndCountView.countedBarcodes
     // @EndTag("Get all scanned barcodes and their count")
 }
 
 fun appearanceConfigurationSnippet(
-    barcodeCounterView: BarcodeScanAndCountView,
+    barcodeScanAndCountView: BarcodeScanAndCountView,
     drawPolygon: Boolean,
     strokeWidth: Float,
     strokeColor: Int,
@@ -52,7 +52,7 @@ fun appearanceConfigurationSnippet(
     cornerRadius: Float
 ) {
     // @Tag("Set appearance configuration")
-    barcodeCounterView.counterOverlayController.setBarcodeAppearanceDelegate(object :
+    barcodeScanAndCountView.counterOverlayController.setBarcodeAppearanceDelegate(object :
         BarcodePolygonsStaticView.BarcodeAppearanceDelegate {
         override fun getPolygonStyle(
             defaultStyle: BarcodePolygonsStaticView.BarcodePolygonStyle,
