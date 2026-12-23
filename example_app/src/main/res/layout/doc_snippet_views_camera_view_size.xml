@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- @Tag("Camera view size in a layout") -->
+<!-- Keep the layout clear of the status bar and the navigation bar: -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Modify the size of the camera view here: -->
+    <io.scanbot.sdk.barcode.ui.BarcodeScannerView
+        android:id="@+id/barcode_scanner_view"
+        android:layout_width="match_parent"
+        android:layout_height="300dp" />
+
+    <!-- The rest of your layout fills the space below the camera view: -->
+    <FrameLayout
+        android:id="@+id/app_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>
+<!-- @EndTag("Camera view size in a layout") -->
